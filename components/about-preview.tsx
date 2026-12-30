@@ -8,12 +8,14 @@ export function AboutPreview() {
   return (
     <section aria-labelledby="about-preview-heading" className="mt-24 bg-panel py-12 md:mt-32 md:py-16">
       <Container className="grid items-center gap-8 md:grid-cols-3 md:gap-12">
-        <ImageBox
-          image={about.portrait}
-          label="Portrait"
-          className="aspect-square w-40 rounded md:w-full"
-          sizes="(min-width: 768px) 33vw, 160px"
-        />
+        <div className="w-40 md:w-full">
+          <ImageBox
+            image={about.portrait}
+            label="Portrait"
+            className="aspect-square rounded border border-border"
+            sizes="(min-width: 768px) 33vw, 160px"
+          />
+        </div>
         <div className="flex flex-col items-start gap-5 md:col-span-2">
           <h2 id="about-preview-heading" className="text-3xl md:text-4xl">
             A little about me
