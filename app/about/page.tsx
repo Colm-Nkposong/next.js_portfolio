@@ -5,13 +5,25 @@ import { ImageBox } from "@/components/image-box"
 
 export const metadata: Metadata = { title: "About" }
 
+function CardHeader({ title, organization, dates }: { title: string; organization: string; dates: string }) {
+  return (
+    <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+      <div className="flex flex-col gap-1">
+        <h3 className="text-xl md:text-2xl">{title}</h3>
+        <p className="text-lg font-medium text-accent">{organization}</p>
+      </div>
+      <p className="shrink-0 text-muted-foreground sm:pt-1">{dates}</p>
+    </div>
+  )
+}
+
 export default function AboutPage() {
   return (
     <Container className="flex flex-col gap-24 pt-8 md:gap-32 md:pt-16">
       <section className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
-        <ImageBox image={about.portrait} label="Portrait" className="aspect-[4/5]" priority />
-        <div className="flex flex-col gap-6">
-          <h1 className="text-4xl font-medium tracking-tight text-balance md:text-5xl">A little about me</h1>
+        <ImageBox image={about.portrait} label="Portrait" className="aspect-[4/5] rounded" priority />
+        <div className="flex flex-col gap-6 md:pt-8">
+          <h1 className="text-5xl leading-none text-balance md:text-6xl">A little about me</h1>
           {about.paragraphs.map((paragraph, i) => (
             <p key={i} className="max-w-prose text-lg leading-relaxed text-pretty">
               {paragraph}
@@ -20,21 +32,48 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="timeline-heading">
-        <h2 id="timeline-heading" className="sr-only">
-          Timeline
+      <section aria-labelledby="experience-heading" className="flex flex-col gap-8">
+        <h2 id="experience-heading" className="text-4xl md:text-5xl">
+          Experience
         </h2>
-        <ol className="flex flex-col">
-          {about.timeline.map((entry, i) => (
-            <li
-              key={i}
-              className="grid gap-2 border-t border-border py-6 md:grid-cols-[10rem_1fr] md:gap-10"
-            >
-              <span className="text-sm font-medium uppercase tracking-wider text-muted-foreground">{entry.when}</span>
-              <p className="max-w-prose leading-relaxed">{entry.text}</p>
+        <ul className="flex flex-col gap-6">
+          {about.experience.map((item, i) => (
+            <li key={i} className="flex flex-col gap-5 rounded border border-border bg-card p-6 md:p-8">
+              <CardHeader title={item.title} organization={item.organization} dates={item.dates} />
+              {item.bullets.length > 0 && (
+                <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed marker:text-muted-foreground">
+                  {item.bullets.map((bullet, j) => (
+                    <li key={j} className="text-pretty">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
-        </ol>
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-heading" className="flex flex-col gap-8">
+        <h2 id="education-heading" className="text-4xl md:text-5xl">
+          Education
+        </h2>
+        <ul className="flex flex-col gap-6">
+          {about.education.map((item, i) => (
+            <li key={i} className="flex flex-col gap-5 rounded border border-border bg-card p-6 md:p-8">
+              <CardHeader title={item.title} organization={item.organization} dates={item.dates} />
+              {item.courses.length > 0 && (
+                <ul aria-label="Courses" className="flex flex-wrap gap-2">
+                  {item.courses.map((course, j) => (
+                    <li key={j} className="rounded bg-panel px-3 py-1 text-sm font-medium">
+                      {course}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
       </section>
     </Container>
   )

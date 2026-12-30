@@ -18,10 +18,41 @@ export type SiteImage = {
 }
 
 export type SiteLink = {
-  /** Text shown on the page. */
+  /** Name of the link, read out by screen readers. */
   label: string
   /** Where the link goes (a URL or "mailto:" address). */
   href: string
+  /** Which symbol to show: "linkedin", "github" or "email". */
+  icon: "linkedin" | "github" | "email"
+}
+
+export type ProjectColor = {
+  /** Background color of the project's top band and "Next project" band. */
+  background: string
+  /** Text color on that band. */
+  text: string
+}
+
+export type ExperienceItem = {
+  /** Job or role title. */
+  title: string
+  /** Company or organization. */
+  organization: string
+  /** When, e.g. "Jun 2026 – Present". */
+  dates: string
+  /** Short bullet points. */
+  bullets: string[]
+}
+
+export type EducationItem = {
+  /** Degree or program. */
+  title: string
+  /** School name. */
+  organization: string
+  /** When, e.g. "2024 – 2028". */
+  dates: string
+  /** Course names shown as tags. */
+  courses: string[]
 }
 
 export type ProjectStep = {
@@ -45,6 +76,8 @@ export type Project = {
   slug: string
   /** Project name (home grid + project page title). */
   title: string
+  /** Colors for this project's band at the top of its page. */
+  color: ProjectColor
   /** Small image shown in the home page grid. */
   thumbnail: SiteImage
   /** One or two sentences under the title. */
@@ -82,14 +115,15 @@ export const site = {
   description: "Add a short description of the site here",
 }
 
-// Contact links, shown in the footer and on the Contact page.
+// Contact symbols, shown on the home page, the "Let's talk" band and the Contact page.
+// The order here is the order of the symbols.
 export const contactLinks: SiteLink[] = [
-  // Your email address. Keep "mailto:" at the start of href.
-  { label: "Email", href: "mailto:you@example.com" },
   // Your LinkedIn profile URL.
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/colm-nkposong/", icon: "linkedin" },
   // Your GitHub profile URL.
-  { label: "GitHub", href: "https://github.com/" },
+  { label: "GitHub", href: "https://github.com/Colm-Nkposong", icon: "github" },
+  // Your email address. Keep "mailto:" at the start of href.
+  { label: "Email", href: "mailto:nkposongc@gmail.com", icon: "email" },
 ]
 
 // -----------------------------------------------------------------------------
@@ -97,6 +131,10 @@ export const contactLinks: SiteLink[] = [
 // -----------------------------------------------------------------------------
 
 export const home = {
+  // Line under your name, shown in the accent color.
+  role: "Add role here",
+  // One short sentence under the role line.
+  intro: "Add one short sentence here",
   // Large picture on the right of the top section.
   heroImage: { src: "", alt: "Add image description" } as SiteImage,
 }
@@ -110,6 +148,7 @@ export const projects: Project[] = [
   {
     slug: "project-1", // Web address: /work/project-1
     title: "Project title", // Project name
+    color: { background: "#C5CBFF", text: "#0C1026" }, // Band colors on the project page
     thumbnail: { src: "", alt: "Add image description" }, // Home grid image
     summary: "Add a short summary here", // Short summary under the title
     mainImage: { src: "", alt: "Add image description" }, // Large top image
@@ -135,6 +174,7 @@ export const projects: Project[] = [
   {
     slug: "project-2", // Web address: /work/project-2
     title: "Project title", // Project name
+    color: { background: "#4B3BD1", text: "#FFFFFF" }, // Band colors on the project page
     thumbnail: { src: "", alt: "Add image description" }, // Home grid image
     summary: "Add a short summary here", // Short summary under the title
     mainImage: { src: "", alt: "Add image description" }, // Large top image
@@ -160,6 +200,7 @@ export const projects: Project[] = [
   {
     slug: "project-3", // Web address: /work/project-3
     title: "Project title", // Project name
+    color: { background: "#4FE3D0", text: "#0C1026" }, // Band colors on the project page
     thumbnail: { src: "", alt: "Add image description" }, // Home grid image
     summary: "Add a short summary here", // Short summary under the title
     mainImage: { src: "", alt: "Add image description" }, // Large top image
@@ -185,6 +226,7 @@ export const projects: Project[] = [
   {
     slug: "project-4", // Web address: /work/project-4
     title: "Project title", // Project name
+    color: { background: "#1D2266", text: "#FFFFFF" }, // Band colors on the project page
     thumbnail: { src: "", alt: "Add image description" }, // Home grid image
     summary: "Add a short summary here", // Short summary under the title
     mainImage: { src: "", alt: "Add image description" }, // Large top image
@@ -218,13 +260,30 @@ export const about = {
   portrait: { src: "", alt: "Add image description" } as SiteImage,
   // Paragraphs next to the portrait. Add or remove items to change the count.
   paragraphs: ["Add text here", "Add text here", "Add text here"],
-  // Timeline entries, top to bottom. "when" is the date, "text" is the event.
-  timeline: [
-    { when: "Year", text: "Add text here" },
-    { when: "Year", text: "Add text here" },
-    { when: "Year", text: "Add text here" },
-    { when: "Year", text: "Add text here" },
-  ],
+  // Experience cards, top to bottom.
+  experience: [
+    {
+      title: "Role title",
+      organization: "Organization",
+      dates: "Dates",
+      bullets: ["Add text here", "Add text here"],
+    },
+    {
+      title: "Role title",
+      organization: "Organization",
+      dates: "Dates",
+      bullets: ["Add text here", "Add text here"],
+    },
+  ] as ExperienceItem[],
+  // Education cards, top to bottom.
+  education: [
+    {
+      title: "Degree",
+      organization: "School name",
+      dates: "Dates",
+      courses: ["Course", "Course", "Course", "Course"],
+    },
+  ] as EducationItem[],
 }
 
 // -----------------------------------------------------------------------------
