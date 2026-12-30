@@ -1,5 +1,6 @@
 import { Download } from "lucide-react"
 import { contact, home, projects, site } from "@/content"
+import { AboutPreview } from "@/components/about-preview"
 import { Container } from "@/components/container"
 import { ContactIcons } from "@/components/contact-links"
 import { ImageBox } from "@/components/image-box"
@@ -49,6 +50,8 @@ export default function HomePage() {
           </div>
         </section>
       </Container>
+
+      <AboutPreview />
     </>
   )
 }

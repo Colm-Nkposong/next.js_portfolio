@@ -260,6 +260,8 @@ export const about = {
   portrait: { src: "", alt: "Add image description" } as SiteImage,
   // Paragraphs next to the portrait. Add or remove items to change the count.
   paragraphs: ["Add text here", "Add text here", "Add text here"],
+  // The two short sentences in the About preview on the home page.
+  preview: ["Add one short sentence here.", "Add a second short sentence here."],
   // Experience cards, top to bottom.
   experience: [
     {

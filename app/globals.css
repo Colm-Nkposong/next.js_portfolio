@@ -22,6 +22,7 @@
   --band-accent: #4fe3d0;
   --linkedin: #0a66c2;
   --github: #8957e5;
+  --brand: #4b3bd1;
 }
 
 .dark {
@@ -32,6 +33,7 @@
   --border: #2e3768;
   --card: #141a3c;
   --accent: #4fe3d0;
+  --brand: #a99cff;
   --accent-foreground: #0c1026;
   --shadow: rgb(0 0 0 / 0.45);
 }
@@ -53,6 +55,7 @@
   --color-band-accent: var(--band-accent);
   --color-linkedin: var(--linkedin);
   --color-github: var(--github);
+  --color-brand: var(--brand);
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 }
 
