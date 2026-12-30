@@ -20,6 +20,8 @@
   --band-muted: #aeb4d6;
   --band-border: #2e3768;
   --band-accent: #4fe3d0;
+  --linkedin: #0a66c2;
+  --github: #8957e5;
 }
 
 .dark {
@@ -49,6 +51,8 @@
   --color-band-muted: var(--band-muted);
   --color-band-border: var(--band-border);
   --color-band-accent: var(--band-accent);
+  --color-linkedin: var(--linkedin);
+  --color-github: var(--github);
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
 }
 
